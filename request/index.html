@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Episode Request – Pinnacle Study Sessions</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/img/icon-180.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .q { margin-bottom: 1.4rem; }
+    .q > label, .q > .lbl { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+    .hint { font-size: 13px; color: var(--muted); margin: -2px 0 8px; }
+    input[type=text], textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; background: #fff; }
+    textarea { min-height: 84px; resize: vertical; }
+    input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .chip span { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 20px; font-size: 15px; background: #fff; }
+    .chip input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .send { width: 100%; padding: 14px; font-size: 16px; font-weight: 600; background: var(--ink); color: #fff; border: 0; border-radius: 10px; cursor: pointer; }
+    .copy { width: 100%; margin-top: 10px; padding: 12px; font-size: 15px; background: #fff; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+    .err { color: #b42318; font-size: 14px; margin-top: 8px; display: none; }
+    .ok { color: #1d7a52; font-size: 14px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/">Pinnacle <span>Collections</span></a>
+  <nav><a href="/podcasts/">Pinnacle Study Sessions</a></nav>
+</header>
+
+<section class="hero" style="padding:2.2rem 1.25rem 2rem">
+  <span class="eyebrow">For PHECT</span>
+  <h1 style="font-size:1.8rem">Request an episode</h1>
+  <p>Takes about 3 minutes. Short answers are fine. Anything you leave blank, we'll fill from the BC protocol and the textbook and show you on a fact sheet before we record.</p>
+</section>
+
+<main class="container narrow">
+  <form id="f" class="card" novalidate>
+    <div class="q">
+      <label for="from">Your name</label>
+      <div class="chips" role="radiogroup" aria-label="Your name">
+        <label class="chip"><input type="radio" name="from" value="Dave"><span>Dave</span></label>
+        <label class="chip"><input type="radio" name="from" value="Alex"><span>Alex</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label for="chapter">Chapter or topic *</label>
+      <input type="text" id="chapter" placeholder="Chapter 27 – Cardiovascular Emergencies" />
+      <div class="err" id="chErr">Enter a chapter or topic.</div>
+    </div>
+
+    <div class="q">
+      <span class="lbl">What should we make?</span>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="format" value="Audio" checked><span>Audio</span></label>
+        <label class="chip"><input type="checkbox" name="format" value="Video"><span>Video</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <span class="lbl">Length</span>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="length" value="Short (5 min)"><span>Short (5 min)</span></label>
+        <label class="chip"><input type="radio" name="length" value="Standard (10 min)" checked><span>Standard (10 min)</span></label>
+        <label class="chip"><input type="radio" name="length" value="Long (15 min)"><span>Long (15 min)</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label for="topics">Drugs or skills to cover</label>
+      <p class="hint">One per line.</p>
+      <textarea id="topics" placeholder="ASA&#10;Nitroglycerin&#10;Epinephrine"></textarea>
+    </div>
+
+    <div class="q">
+      <label for="must">Must-know points *</label>
+      <p class="hint">What students must walk away knowing. This is the most important box.</p>
+      <textarea id="must" placeholder="Route and dose for each drug&#10;Kids' doses&#10;Deltoid and thigh sites"></textarea>
+      <div class="err" id="mustErr">Add at least one must-know point.</div>
+    </div>
+
+    <div class="q">
+      <label for="nums">Specific numbers to use (optional)</label>
+      <p class="hint">Doses, routes, sites, limits. Leave blank to use the BC protocol.</p>
+      <textarea id="nums" placeholder="Epinephrine 0.5 mg IM (adult)"></textarea>
+    </div>
+
+    <div class="q">
+      <span class="lbl">Include</span>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="inc" value="What's different in BC" checked><span>What's different in BC</span></label>
+        <label class="chip"><input type="checkbox" name="inc" value="Kids' doses" checked><span>Kids' doses</span></label>
+        <label class="chip"><input type="checkbox" name="inc" value="Quiz with pauses" checked><span>Quiz with pauses</span></label>
+      </div>
+    </div>
+
+    <div class="q">
+      <label for="other">Anything else? (optional)</label>
+      <textarea id="other" placeholder="Leave out..., say it differently from the textbook..."></textarea>
+    </div>
+
+    <button type="submit" class="send">Send request</button>
+    <button type="button" class="copy" id="copyBtn">Copy instead (to paste in a text)</button>
+    <div class="ok" id="ok"></div>
+  </form>
+
+  <p class="notice">Pressing <strong>Send request</strong> opens your email with everything filled in, addressed to Lukas. Just press send in your email app.</p>
+</main>
+
+<footer>Pinnacle Collections &middot; <a href="mailto:lukasodin@icloud.com">lukasodin@icloud.com</a></footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const vals = n => [...document.querySelectorAll('input[name="' + n + '"]:checked')].map(i => i.value);
+  const lines = s => s.split('\n').map(x => x.trim()).filter(Boolean).map(x => '- ' + x).join('\n') || '- (none)';
+
+  function build() {
+    const from = vals('from')[0] || '';
+    const ch = $('chapter').value.trim();
+    const body =
+`PINNACLE STUDY SESSIONS – EPISODE REQUEST
+From: ${from || '(not given)'}
+
+Chapter / topic: ${ch}
+Format: ${vals('format').join(' + ') || '(not given)'}
+Length: ${vals('length')[0] || '(not given)'}
+
+Drugs or skills to cover:
+${lines($('topics').value)}
+
+Must-know points:
+${lines($('must').value)}
+
+Specific numbers to use:
+${$('nums').value.trim() ? lines($('nums').value) : '- Use BC protocol'}
+
+Include: ${vals('inc').join(', ') || '(none)'}
+
+Anything else:
+${lines($('other').value)}`;
+    return { from, ch, body };
+  }
+
+  function valid() {
+    let ok = true;
+    const chBad = !$('chapter').value.trim(), mBad = !$('must').value.trim();
+    $('chErr').style.display = chBad ? 'block' : 'none';
+    $('mustErr').style.display = mBad ? 'block' : 'none';
+    if (chBad) { $('chapter').focus(); ok = false; }
+    else if (mBad) { $('must').focus(); ok = false; }
+    return ok;
+  }
+  $('chapter').addEventListener('input', () => $('chErr').style.display = 'none');
+  $('must').addEventListener('input', () => $('mustErr').style.display = 'none');
+
+  $('f').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!valid()) return;
+    const { from, ch, body } = build();
+    const subject = 'Episode request: ' + ch + (from ? ' (' + from + ')' : '');
+    window.location.href = 'mailto:lukasodin@icloud.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    $('ok').textContent = 'Your email app should open now. If it didn’t, use "Copy instead" and text it to Lukas.';
+    $('ok').style.display = 'block';
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    if (!valid()) return;
+    try {
+      await navigator.clipboard.writeText(build().body);
+      $('ok').textContent = 'Copied. Paste it into a text or email to Lukas.';
+    } catch (err) {
+      $('ok').textContent = 'Couldn’t copy automatically. Please use Send request instead.';
+    }
+    $('ok').style.display = 'block';
+  });
+</script>
+</body>
+</html>
